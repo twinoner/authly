@@ -21,8 +21,8 @@ var (
 )
 
 func UserFromRequest(r *http.Request) (User, error) {
-	frontendHost := os.Getenv("FRONTEND_HOST")
-	frontendPort := os.Getenv("FRONTEND_PORT")
+	frontendHost := os.Getenv("NEXT_PUBLIC_HOST")
+	frontendPort := os.Getenv("NEXT_PUBLIC_PORT")
 	keyset, err := jwk.Fetch(r.Context(), fmt.Sprintf("%s:%s/api/auth/jwks", frontendHost, frontendPort))
 	if err != nil {
 		return User{}, fmt.Errorf("fetch jwks: %w", err)
