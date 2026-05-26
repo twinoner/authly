@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"os"
 
 	"github.com/lestrrat-go/jwx/v3/jwk"
 	"github.com/lestrrat-go/jwx/v3/jwt"
@@ -20,7 +21,9 @@ var (
 )
 
 func UserFromRequest(r *http.Request) (User, error) {
-	keyset, err := jwk.Fetch(r.Context(), "http://localhost:3000/api/auth/jwks")
+	frontendHost := os.Getenv("FRONTEND_HOST")
+	frontendPort := os.Getenv("FRONTEND_PORT")
+	keyset, err := jwk.Fetch(r.Context(), fmt.Sprintf("%s:%s/api/auth/jwks", frontendHost, frontendPort))
 	if err != nil {
 		return User{}, fmt.Errorf("fetch jwks: %w", err)
 	}

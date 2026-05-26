@@ -2,11 +2,13 @@ FROM node:22-alpine AS dev
 
 WORKDIR /app
 
-COPY package.json package-lock.json* ./
-RUN npm install
+RUN npm install -g pnpm@9
+
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 
 COPY . .
 
 EXPOSE 3000
 
-CMD ["npm", "run", "dev"]
+CMD ["pnpm", "dev"]
